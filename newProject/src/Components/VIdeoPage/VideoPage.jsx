@@ -71,6 +71,7 @@ import { useVideoData } from "../../Context/AppContextHook"; // Custom hook from
 
 function VideoPage() {
   const { videoData } = useVideoData();
+  debugger
   const localVideoRef = useRef(null);
 
   useEffect(() => {
@@ -121,15 +122,16 @@ function VideoPage() {
 }
 
 function PeerVideo({ peer, name }) {
+  debugger
   const ref = useRef();
 
   useEffect(() => {
-    peer.on("stream", (stream) => {
+
       if (ref.current) {
-        ref.current.srcObject = stream;
+        ref.current.srcObject = peer.peer.streams[0]
       }
-    });
-  }, [peer]);
+    
+  }, [peer.peer.streams]);
 
   return (
     <div className="participant">
